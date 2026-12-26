@@ -223,7 +223,7 @@ def get_configured_yaml() -> ModuleType:
     # CSL_Item: pyyaml chokes on dict subclass
     # https://github.com/yaml/pyyaml/issues/142
     # https://stackoverflow.com/a/50181505/4651668
-    yaml.add_representer(
+    yaml.add_multi_representer(
         CSL_Item,
         lambda dumper, data: dumper.represent_mapping(
             tag="tag:yaml.org,2002:map", mapping=data.items()
