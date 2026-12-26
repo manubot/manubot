@@ -104,3 +104,16 @@ def test_citations_csl_serialization(csl_format):
     # citations.write_csl_items(path_out)
     csl_out = getattr(citations, f"csl_{csl_format}")
     assert csl_out == path_out.read_text()
+
+
+def test_citations_yaml_subclass():
+    import yaml
+
+    from manubot.cite.arxiv import CSL_Item_arXiv
+    from manubot.cite.csl_item import CSL_Item
+
+    citations = Citations([])
+    record = {"id": "example", "title": "Café", "issued": {"date-parts": [[2024]]}}
+    for cls in (CSL_Item, CSL_Item_arXiv):
+        citations.csl_items = [cls(record)]
+        assert yaml.safe_load(citations.csl_yaml) == [record]
